@@ -2,83 +2,11 @@ import { Routes, Route, Link } from "react-router-dom";
 import "./App.css";
 import mainbackground from "./assets/mainbackground.png";
 import aboutbg from "./assets/aboutbg.png";
-import van1 from "../assets/van1.jpg";
-import van2 from "../assets/van2.jpg";
-import van3 from "../assets/van3.jpg";
-import van4 from "../assets/van4.jpg";
-import van5 from "../assets/van5.jpg";
-
-function VansSection() {
-  return (
-    <div className="p-5">
-      <h2 className="text-xl font-bold mb-4">Explore our van options</h2>
-
-      {/* Filters */}
-      <div className="mb-4 space-x-2">
-        <button className="bg-gray-200 px-3 py-1 rounded">Simple</button>
-        <button className="bg-gray-200 px-3 py-1 rounded">Luxury</button>
-        <button className="bg-gray-200 px-3 py-1 rounded">Rugged</button>
-        <button className="underline ml-2">Clear filters</button>
-      </div>
-
-      {/* Vans Grid */}
-      <div className="grid grid-cols-2 gap-4">
-
-        {/* 1 */}
-        <div>
-          <img src={van1} className="rounded" />
-          <div className="flex justify-between mt-2">
-            <p>Modest Explorer</p>
-            <p>$60/day</p>
-          </div>
-          <span className="bg-orange-200 px-2 text-sm rounded">Simple</span>
-        </div>
-
-        {/* 2 */}
-        <div>
-          <img src={van2} className="rounded" />
-          <div className="flex justify-between mt-2">
-            <p>Beach Bum</p>
-            <p>$80/day</p>
-          </div>
-          <span className="bg-green-200 px-2 text-sm rounded">Rugged</span>
-        </div>
-
-        {/* 3 */}
-        <div>
-          <img src={van3} className="rounded" />
-          <div className="flex justify-between mt-2">
-            <p>Reliable Red</p>
-            <p>$100/day</p>
-          </div>
-          <span className="bg-black text-white px-2 text-sm rounded">Luxury</span>
-        </div>
-
-        {/* 4 */}
-        <div>
-          <img src={van4} className="rounded" />
-          <div className="flex justify-between mt-2">
-            <p>Dreamfinder</p>
-            <p>$65/day</p>
-          </div>
-          <span className="bg-orange-200 px-2 text-sm rounded">Simple</span>
-        </div>
-
-        {/* 5 */}
-        <div>
-          <img src={van5} className="rounded" />
-          <div className="flex justify-between mt-2">
-            <p>Green Wonder</p>
-            <p>$70/day</p>
-          </div>
-          <span className="bg-green-200 px-2 text-sm rounded">Rugged</span>
-        </div>
-
-      </div>
-    </div>
-  );
-}
-
+import van1 from "./assets/van1.png";
+import van2 from "./assets/van2.png";
+import van3 from "./assets/van3.png";
+import van4 from "./assets/van4.png";
+import van5 from "./assets/van5.png";
 
 function Navbar() {
   return (
@@ -86,7 +14,7 @@ function Navbar() {
       <Link className="text-4xl font-bold" to={"/"}>#VANLIFE</Link>
       <div className="flex justify-between items-center gap-5 text-2xl text-slate-600">
         <Link to={"/about"}>About</Link>
-        <Link >Vans</Link>
+        <Link to={"/vans"}>Vans</Link>
       </div>
     </nav>
   );
@@ -103,7 +31,7 @@ function MainSection() {
         <div className="text-2xl text-white">
           Add adventure to your life by joining the #vanlife movement. Rent the perfect van to make your perfect road trip.
         </div>
-        <button className="text-3xl bg-[#FF8C38] p-5 w-5/6 text-white font-medium">Find your van</button>
+        <Link className="text-3xl bg-[#FF8C38] p-5 w-5/6 text-white font-medium " to={"/vans"}>Find your van</Link>
       </div>
     </>
   )
@@ -129,13 +57,102 @@ function AboutSection() {
                 Your destination is waiting. <br/>
                 Your van is ready.
               </p>
-              <button className="text-2xl text-white bg-gray-950 text-center px-4 py-2 rounded-lg">Explore our vans</button>
+              <Link className="text-2xl text-white bg-gray-950 text-center px-4 py-2 rounded-lg" to={"/vans"}>Explore our vans</Link>
             </div>
           </div>
         </div>
       </div>
     </>
   )
+}
+
+function VansSection() {
+  return (
+    <div className="p-6 max-w-7xl mx-auto">
+      <h2 className="text-3xl font-bold mb-6">Explore our van options</h2>
+
+      {/* Filters */}
+      <div className="mb-10 flex items-center space-x-4">
+        <button className="bg-orange-100 hover:bg-orange-200 text-orange-800 font-medium px-6 py-2 rounded-md transition-colors">Simple</button>
+        <button className="bg-gray-100 hover:bg-gray-200 text-gray-800 font-medium px-6 py-2 rounded-md transition-colors">Luxury</button>
+        <button className="bg-green-100 hover:bg-green-200 text-green-800 font-medium px-6 py-2 rounded-md transition-colors">Rugged</button>
+        <button className="underline text-gray-600 hover:text-gray-900 ml-4">Clear filters</button>
+      </div>
+
+      {/* Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+
+        {/* Card 1 */}
+        <div className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+          <div className="h-87 w-full">
+            <img src={van1} alt="Modest Explorer" className="w-full h-full object-cover" />
+          </div>
+
+          <div className="p-4 mt-2">
+            <div className="flex justify-between items-center mb-2">
+              <h3 className="text-xl font-bold text-gray-900">Modest Explorer</h3>
+              <p className="text-xl font-semibold text-gray-900">$60<span className="font-normal text-base">/day</span></p>
+            </div>
+            <span className="bg-orange-100 text-orange-800 font-medium px-4 py-1.5 text-sm rounded-md inline-block">
+              Simple
+            </span>
+          </div>
+        </div>
+
+        {/* Card 2 */}
+        <div className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+          <div className="h-87 w-full">
+            <img src={van2} alt="Beach Bum" className="w-full h-full object-cover" />
+          </div>
+
+          <div className="p-4 mt-2">
+            <div className="flex justify-between items-center mb-2">
+              <h3 className="text-xl font-bold text-gray-900">Beach Bum</h3>
+              <p className="text-xl font-semibold text-gray-900">$80<span className="font-normal text-base">/day</span></p>
+            </div>
+            <span className="bg-green-100 text-green-800 font-medium px-4 py-1.5 text-sm rounded-md inline-block">
+              Rugged
+            </span>
+          </div>
+        </div>
+
+        {/* Card 3 */}
+        <div className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+          <div className="h-87 w-full">
+            <img src={van3} alt="Reliable Red" className="w-full h-full object-cover" />
+          </div>
+
+          <div className="p-4 mt-2">
+            <div className="flex justify-between items-center mb-2">
+              <h3 className="text-xl font-bold text-gray-900">Reliable Red</h3>
+              <p className="text-xl font-semibold text-gray-900">$100<span className="font-normal text-base">/day</span></p>
+            </div>
+            <span className="bg-black text-white font-medium px-4 py-1.5 text-sm rounded-md inline-block">
+              Luxury
+            </span>
+          </div>
+        </div>
+
+        {/* Card 4 */}
+        <div className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+          <div className="h-87 w-full">
+            <img src={van1} alt="Dreamfinder" className="w-full h-full object-cover" />
+          </div>
+
+          <div className="p-4 mt-2">
+            <div className="flex justify-between items-center mb-2">
+              <h3 className="text-xl font-bold text-gray-900">Dreamfinder</h3>
+              <p className="text-xl font-semibold text-gray-900">$65<span className="font-normal text-base">/day</span></p>
+            </div>
+            <span className="bg-orange-100 text-orange-800 font-medium px-4 py-1.5 text-sm rounded-md inline-block">
+              Simple
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  );
 }
 
 function Footer(){
